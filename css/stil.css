@@ -93,16 +93,17 @@ svg[data-omurga], svg[data-figur] { overflow: visible; }
 .acilis { position: relative; height: calc(100svh - 76px); min-height: 600px; max-height: 1080px; overflow: clip; }
 .acilis h1 { position: absolute; left: calc(var(--kenar) - .06em); top: clamp(0px, 1.5vh, 24px); font-size: min(14.6vw, 25.5vh); line-height: .86; letter-spacing: -.06em; font-weight: 740; z-index: 1; font-stretch: var(--en, 100%); } .acilis h1 span { display: block; }
 .acilis-alt { position: absolute; left: var(--kenar); bottom: clamp(24px, 4.5vh, 48px); z-index: 4; color: #fff; right: var(--kenar); display: flex; align-items: center; gap: 12px 30px; flex-wrap: wrap; }
-.acilis-soz { position: absolute; left: var(--kenar); bottom: calc(clamp(112px, 17vh, 160px) + 28px); width: min(25ch, 40vw); font-size: clamp(1.25rem, 1.9vw, 1.85rem); line-height: 1.18; font-weight: 560; letter-spacing: -.02em; z-index: 3; }
 .acilis-masa { position: absolute; inset: auto 0 0; height: clamp(112px, 17vh, 160px); background: var(--lacivert); z-index: 2; }
-.acilis-doktor { position: absolute; right: clamp(-20px, 2vw, 60px); bottom: calc(clamp(112px, 17vh, 160px) - min(5vh, 3.4vw)); height: min(68vh, 47vw); width: auto; max-width: none; z-index: 2; }
+.acilis-doktor { --dh: min(57vh, 62vw); position: absolute; left: calc(57% - var(--dh) * .548); bottom: calc(clamp(112px, 17vh, 160px) - min(5vh, 3.4vw)); height: var(--dh); width: auto; max-width: none; z-index: 2; }
 .acilis-omurga { position: absolute; height: 124%; top: 2%; right: -1.5vw; width: auto; z-index: 0; --omur: #fff; }
 @media (max-width: 820px) {
   .acilis { height: calc(100svh - 66px); min-height: 620px; }
-  .acilis h1 { font-size: min(25vw, 17vh); } .acilis-doktor { height: auto; width: min(94vw, 62vh); right: -6vw; bottom: 166px; } .acilis-masa { height: 190px; }
-  .acilis-omurga { right: -9vw; height: 84%; top: 1%; } .acilis-soz { bottom: 112px; width: auto; right: var(--kenar); color: #fff; z-index: 4; font-size: 1.2rem; } .acilis-alt { bottom: 24px; gap: 4px 20px; flex-wrap: nowrap; } .acilis-alt .dugme { padding-inline: 18px; white-space: nowrap; } .acilis-alt .duz { white-space: nowrap; }
+  .acilis h1 { font-size: min(25vw, 17vh); } .acilis-doktor { --dh: min(57vh, 84vw); left: calc(51% - var(--dh) * .548); bottom: 96px; } .acilis-masa { height: 122px; }
+  .acilis-omurga { right: -9vw; height: 84%; top: 1%; } .acilis-alt { bottom: 24px; gap: 4px 20px; flex-wrap: nowrap; } .acilis-alt .dugme { padding-inline: 18px; white-space: nowrap; } .acilis-alt .duz { white-space: nowrap; }
 }
 @media (max-width: 400px) { .acilis-alt .duz:last-child { display: none; } }
+@media (max-width: 820px) and (max-height: 700px) { .acilis { min-height: 480px; } .acilis-doktor { --dh: min(44vh, 84vw); } }
+@media (max-width: 375px) { .acilis-alt .duz { display: none; } }
 
 .baslik { font-size: clamp(2.6rem, 7.4vw, 7.5rem); letter-spacing: -.055em; line-height: .94; }
 .bolum { padding: var(--bosluk) var(--kenar); }
