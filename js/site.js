@@ -105,34 +105,12 @@
     of.addEventListener('submit', e => { e.preventDefault(); if (e.submitter && e.submitter.value === 'eposta') location.href = 'mailto:info@doktorceyhunnuri.com?subject=' + encodeURIComponent('Site önerisi') + '&body=' + encodeURIComponent(metin()); else open(WA + encodeURIComponent(metin()), '_blank', 'noopener'); });
   }
 
-  /* Klinik destek: mesajlar mevcut Supabase destek servisine gider */
+  /* Klinik destek: mesaj ziyaretçinin WhatsApp'ında hazır açılır */
   const ac = $('#destek-ac'), dp = $('#destek'); if (!ac) return;
-  const cfg = window.CN_SUPPORT_CONFIG || {}, hazir = !!(cfg.url && cfg.publishableKey), ANAHTAR = 'cn_support_v903_ticket';
-  const bas = $('#destek-bas'), soh = $('#destek-sohbet'), bilgi = $('#destek-bilgi'), akis = $('#destek-akis'), f1 = $('#destek-form'), f2 = $('#destek-yanit');
-  let bilet = null, konu = 'Randevu', mesgul = false;
-  const de = (s, h) => { bilgi.textContent = s || ''; bilgi.classList.toggle('hata', !!h); };
-  const api = async (action, d) => {
-    const r = await fetch(cfg.url.replace(/\/$/, '') + '/functions/v1/' + (cfg.functionName || 'support-api'), { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.publishableKey }, body: JSON.stringify({ action, ...d }) });
-    let j = {}; try { j = await r.json(); } catch (_) { /* boş yanıt */ }
-    if (!r.ok || !j.ok) throw new Error(j.error || 'Bağlantı kurulamadı.'); return j;
-  };
-  try { const t = JSON.parse(localStorage.getItem(ANAHTAR) || 'null'); if (t && /^[a-f0-9-]{36}$/.test(t.ticket_id) && /^[a-f0-9]{64}$/.test(t.visitor_token)) bilet = t; } catch (_) { /* depolama kapalı */ }
-  const ciz = d => {
-    bas.hidden = true; soh.hidden = false; const t = d.ticket || {};
-    $('#destek-no').textContent = (t.id || bilet.ticket_id).slice(0, 8).toUpperCase();
-    $('#destek-durum').textContent = t.status === 'answered' ? 'Yanıtlandı' : t.status === 'closed' ? 'Kapatıldı' : 'Yanıt bekliyor';
-    akis.replaceChildren(...(d.messages || []).map(m => { const b = document.createElement('div'), p = document.createElement('div'), s = document.createElement('small'), z = new Date(m.created_at), siz = m.sender === 'visitor'; b.className = 'balon' + (siz ? ' siz' : ''); p.textContent = m.body; s.textContent = (siz ? 'Siz' : 'Klinik ekibi') + (isNaN(z) ? '' : ', ' + z.toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })); b.append(p, s); return b; }));
-    akis.scrollTop = akis.scrollHeight;
-  };
-  const yenile = async sessiz => { if (!bilet || mesgul || !hazir) return; try { ciz(await api('visitor_get', bilet)); if (!sessiz) de('Mesajlar güncellendi.'); } catch (e) { if (/bulunamadı|erişim/i.test(e.message)) de('Bu konuşmaya erişilemiyor. Yeni talep oluşturabilirsiniz.', true); else if (!sessiz) de(e.message, true); } };
+  let konu = 'Randevu';
   const kapat = () => { dp.hidden = true; ac.setAttribute('aria-expanded', 'false'); ac.focus({ preventScroll: true }); };
-  ac.addEventListener('click', () => { dp.hidden = false; ac.setAttribute('aria-expanded', 'true'); yenile(true); if (!hazir) de('Destek sistemi kurulum aşamasında. Şu an mesaj gönderilemiyor.'); $('#destek-kapat').focus({ preventScroll: true }); });
+  ac.addEventListener('click', () => { dp.hidden = false; ac.setAttribute('aria-expanded', 'true'); $('#destek-kapat').focus({ preventScroll: true }); });
   $('#destek-kapat').addEventListener('click', kapat); addEventListener('keydown', e => { if (e.key === 'Escape' && !dp.hidden) kapat(); });
   const kd = $$('[data-konu]', dp); kd.forEach(b => b.addEventListener('click', () => { konu = b.dataset.konu; kd.forEach(x => { x.classList.toggle('secili', x === b); x.setAttribute('aria-pressed', x === b); }); }));
-  const gonder = async is => { if (mesgul || !hazir) return; mesgul = true; de('Mesaj iletiliyor…'); try { await is(); } catch (e) { de('Mesaj gönderilemedi: ' + e.message, true); } finally { mesgul = false; } };
-  f1.addEventListener('submit', e => { e.preventDefault(); const g = f1.elements.mesaj; gonder(async () => { const r = await api('new', { subject: konu, body: g.value.trim(), consent: true, website: f1.elements.website.value }); bilet = { ticket_id: r.ticket.id, visitor_token: r.visitor_token }; try { localStorage.setItem(ANAHTAR, JSON.stringify(bilet)); } catch (_) { /* depolama kapalı */ } g.value = ''; ciz(r); de('Mesaj kaydedildi. Yanıtları bu tarayıcıdan takip edebilirsiniz.'); }); });
-  f2.addEventListener('submit', e => { e.preventDefault(); const g = f2.elements.mesaj; gonder(async () => { const r = await api('visitor_send', { ...bilet, body: g.value.trim() }); g.value = ''; ciz(r); de('Yeni mesajınız kaydedildi.'); }); });
-  $('#destek-yenile').addEventListener('click', () => yenile(false));
-  $('#destek-yeni').addEventListener('click', () => { if (!confirm('Yeni bir talep başlatılsın mı? Eski konuşma bu tarayıcıdaki erişiminden çıkacak.')) return; try { localStorage.removeItem(ANAHTAR); } catch (_) { /* depolama kapalı */ } bilet = null; soh.hidden = true; bas.hidden = false; de('Yeni talep oluşturabilirsiniz.'); });
-  setInterval(() => { if (!dp.hidden) yenile(true); }, 25000);
+  $('#destek-form').addEventListener('submit', e => { e.preventDefault(); open(WA + encodeURIComponent(`Merhaba,\n\n*KLİNİK DESTEK*\n*Konu:* ${konu}\n\n${e.target.elements.mesaj.value.trim()}`), '_blank', 'noopener'); });
 })();
