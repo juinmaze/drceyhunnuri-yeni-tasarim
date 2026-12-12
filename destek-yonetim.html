@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<meta http-equiv="Referrer-Policy" content="no-referrer"/>
+<title>Destek Yönetim Paneli | Dr. Ceyhun Nuri</title>
+<link rel="stylesheet" href="destek-yonetim.css?v=903"/>
+</head>
+<body>
+<header class="ad-top"><div class="brand"><span class="brand-icon">CN</span><div><strong>Dr. Ceyhun Nuri</strong><small>Destek Yönetim Sistemi</small></div></div><div class="right"><span id="adminIdentity" class="identity">Personel girişi gerekli</span><button id="logout" class="ghost" hidden>Çıkış yap</button></div></header>
+<main class="ad-main">
+<section class="ad-setup" id="setup" hidden><div class="panel"><span class="eyebrow">V903 · KURULUM GEREKİYOR</span><h1>Yönetici paneli hazır</h1><p>Mesajların iki bilgisayarda aynı anda görünmesi için önce Supabase veritabanı ve destek API bağlantısı etkinleştirilmelidir.</p><p class="info">ZIP içindeki <strong>KURULUM_REHBERI.md</strong> dosyasını takip edin. Bağlantı tamamlanana kadar gerçek mesaj ya da kullanıcı hesabı oluşturulmuş sayılmaz.</p></div></section>
+<section class="ad-login" id="login" hidden><div class="panel"><span class="eyebrow">YETKİLİ PERSONEL</span><h1>Güvenli giriş</h1><p>Gelen destek taleplerini yalnızca onaylı klinik personeli görebilir.</p><form id="loginForm"><label>E-posta<input id="email" type="email" required autocomplete="username" placeholder="personel@klinik.com" /></label><label>Şifre<input id="password" type="password" required autocomplete="current-password" /></label><button class="primary" id="loginBtn" type="submit">Yönetim paneline giriş</button></form><p id="loginMessage" class="status" role="status"></p><small class="help">İki aşamalı doğrulama ve parola politikası Supabase hesabınızda ayrıca yapılandırılmalıdır.</small></div></section>
+<section class="ad-work" id="work" hidden>
+<div class="ad-heading"><div><span class="eyebrow">DANIŞMA · PERSONEL PANELİ</span><h1>Gelen Mesajlar</h1><p>Randevu ve genel danışma talepleri tek yerde</p></div><button class="outline" id="refreshList">↻ Yenile</button></div>
+<div class="stats"><div class="stat"><span>Toplam talep</span><strong id="statAll">—</strong></div><div class="stat"><span>Yanıt bekleyen</span><strong id="statWaiting">—</strong></div><div class="stat"><span>Yanıtlanan</span><strong id="statAnswered">—</strong></div><div class="stat"><span>Kapatılan</span><strong id="statClosed">—</strong></div></div>
+<div class="ad-grid"><aside class="ad-list panel"><div class="listtop"><h2>Talepler</h2><input type="search" id="search" placeholder="Konu veya talep numarası ara…" aria-label="Taleplerde ara"/></div><nav class="filters" aria-label="Talep durumları"><button data-filter="all" class="active">Tümü</button><button data-filter="waiting">Bekleyen</button><button data-filter="answered">Yanıtlanan</button><button data-filter="closed">Kapatılan</button></nav><div class="ticket-list" id="ticketList" role="list"><p class="empty">Henüz talep yok.</p></div><small class="listnote">En son 100 talep görüntülenir.</small></aside>
+<section class="ad-conversation panel" aria-label="Talep detayı"><div id="noSelection" class="no-selection"><div class="largeicon">✉</div><h2>Bir talep seçin</h2><p>Sol taraftan bir mesaj seçerek sohbeti görüntüleyin ve cevaplayın.</p></div><div id="selectedTicket" hidden><div class="conversation-head"><div><small id="selectedId">—</small><h2 id="selectedSubject">—</h2><span class="pill" id="selectedStatus">—</span></div><div class="ticket-actions"><button id="markWaiting" class="outline" type="button">Bekliyor</button><button id="markAnswered" class="outline" type="button">Yanıtlandı</button><button id="markClosed" class="outline" type="button">Kapat</button></div></div><div id="messages" class="messages" aria-live="polite"></div><form id="replyForm" class="reply"><label for="replyBody">Kliniğin yanıtı</label><textarea id="replyBody" required maxlength="1200" minlength="2" rows="3" placeholder="Ziyaretçiye gönderilecek yanıtı yazın…"></textarea><div class="replyrow"><p>Sağlık verisi, tanı veya tedavi talebini bu kanalda işlemeyin.</p><button class="primary" id="replyButton" type="submit">Yanıtı gönder →</button></div></form></div></section></div>
+<p id="workMessage" class="status" role="status"></p>
+</section>
+</main>
+<footer class="ad-foot">Bu panel yetkili kullanıcılar içindir. Sağlık verilerini bu destek sisteminde işlemeyin.</footer>
+<script src="support-config.js?v=903"></script><script src="destek-yonetim.js?v=903"></script>
+</body>
+</html>
