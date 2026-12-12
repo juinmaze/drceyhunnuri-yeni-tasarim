@@ -87,7 +87,7 @@
   $$('[data-video]').forEach(k => k.addEventListener('click', e => { e.preventDefault(); const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + k.dataset.video + '?autoplay=1'; f.allow = 'autoplay; encrypted-media; fullscreen'; f.title = k.dataset.baslik || 'Video'; const d = document.createElement('div'); d.className = 'video-kutu'; d.append(f); k.replaceWith(d); }));
 
   /* Randevu formu: bilgiler yalnız WhatsApp mesajına yazılır */
-  const WA = 'https://wa.me/905349309880?text=';
+  const WA = 'https://wa.me/905383197279?text=';
   const rf = $('#randevu-formu');
   if (rf) {
     rf.addEventListener('submit', e => {
